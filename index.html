@@ -1,0 +1,95 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2299.3">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="it"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;Pesca una carta&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body { font-family: sans-serif; text-align: center; padding: 20px; background-color: #fdf6e3; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>h1 { margin-bottom: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.carta {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 120px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: 160px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background-color: #eee;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height: 160px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>user-select: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color: #333;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#descrizione {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 25px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size: 1.2em;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background-color: #fff8dc;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>min-height: 60px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>@media (max-width: 600px) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.carta { width: 80px; height: 120px; line-height: 120px; font-size: 0.9em; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;h1&gt;Scegli una carta&lt;/h1&gt;</p>
+<p class="p1">&lt;div id="carte"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div id="descrizione"&gt;Seleziona una carta per leggere la storia.&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">const carte = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "Il Mago", descrizione: "Nuove opportunità e iniziativa personale."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "La Papessa", descrizione: "Saggezza e introspezione."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "L'Imperatrice", descrizione: "Creatività e abbondanza."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "L'Imperatore", descrizione: "Stabilità, struttura e controllo."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "Il Papa", descrizione: "Saggezza tradizionale e guida spirituale."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "Gli Amanti", descrizione: "Scelte importanti e relazioni."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "Il Carro", descrizione: "Determinazione e vittoria attraverso la volontà."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "La Forza", descrizione: "Coraggio, pazienza e autocontrollo."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "L'Eremita", descrizione: "Riflessione, introspezione e ricerca interiore."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "La Ruota della Fortuna", descrizione: "Cambiamento, cicli della vita e destino."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "La Giustizia", descrizione: "Equilibrio, responsabilità e verità."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "L'Appeso", descrizione: "Sospensione, attesa e cambiamento di prospettiva."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "La Morte", descrizione: "Trasformazione, fine di un ciclo e rinascita."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "La Temperanza", descrizione: "Equilibrio, armonia e moderazione."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "Il Diavolo", descrizione: "Tentazione, attaccamenti e ostacoli."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "La Torre", descrizione: "Cambiamento improvviso e rivelazioni."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "La Stella", descrizione: "Speranza, guarigione e ispirazione."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "La Luna", descrizione: "Intuizione, illusioni e sogni."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "Il Sole", descrizione: "Felicità, successo e chiarezza."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "Il Giudizio", descrizione: "Riflessione, valutazione e rinascita."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "Il Mondo", descrizione: "Completamento, realizzazione e successo."},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{nome: "Il Matto", descrizione: "Nuovi inizi, spontaneità e avventura."}</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">const container = document.getElementById("carte");</p>
+<p class="p1">const descrizione = document.getElementById("descrizione");</p>
+<p class="p2"><br></p>
+<p class="p1">carte.forEach(carta =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const div = document.createElement("div");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>div.className = "carta";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>div.textContent = carta.nome;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>div.onclick = () =&gt; { descrizione.textContent = carta.descrizione; };</p>
+<p class="p1"><span class="Apple-converted-space">  </span>container.appendChild(div);</p>
+<p class="p1">});</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
